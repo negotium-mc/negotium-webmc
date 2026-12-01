@@ -26,10 +26,10 @@ public class TaskQueueService {
     @Transactional
     public Task createTask(String type, Map<String, Object> payload) {
         if (type == null || type.isBlank()) {
-            throw new IllegalArgumentException("Поле type не должно быть пустым");
+            throw new IllegalArgumentException("\n" + "Field type must not be empty");
         }
         if (payload == null || payload.isEmpty()) {
-            throw new IllegalArgumentException("Поле payload не должно быть пустым");
+            throw new IllegalArgumentException("Field payload must not be empty");
         }
 
         Task task = new Task();
@@ -64,11 +64,11 @@ public class TaskQueueService {
     @Transactional
     public Task submitResult(UUID taskId, TaskStatus status, String message) {
         if (status != TaskStatus.COMPLETED && status != TaskStatus.FAILED) {
-            throw new IllegalArgumentException("Итоговый статус должен быть COMPLETED или FAILED");
+            throw new IllegalArgumentException("Final status must be COMPLETED or FAILED");
         }
 
         Task task = taskRepository.findById(taskId)
-                .orElseThrow(() -> new NoSuchElementException("Задача не найдена: " + taskId));
+                .orElseThrow(() -> new NoSuchElementException("Task not found: " + taskId));
 
         task.setStatus(status);
         task.setResultMessage(message);
