@@ -1,0 +1,21 @@
+# Конфигурация Spring Boot: порт приложения, подключение к PostgreSQL через переменные окружения
+# и валидация схемы базы данных без автоматического изменения таблиц.
+
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/negotium_mc}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      # Проверяем соответствие сущностей таблице tasks, не меняя схему автоматически
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
