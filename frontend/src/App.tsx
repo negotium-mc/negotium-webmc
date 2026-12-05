@@ -1,0 +1,14 @@
+// Корневой компонент приложения: оборачивает маршрутизацию в глобальные провайдеры.
+
+import { AppProviders } from './app/providers';
+import { AppRouter } from './app/router';
+
+export function App() {
+  return (
+    <AppProviders>
+      <AppRouter />
+    </AppProviders>
+  );
+}
+
+export default App;
