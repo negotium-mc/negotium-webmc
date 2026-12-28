@@ -9,21 +9,23 @@ import java.util.Map;
 public record ActionResponse(
         Long id,
         String type,
-        ActionStatus status,
         Map<String, Object> payload,
-        Map<String, Object> result,
+        ActionStatus status,
+        Long createdBy,
         Instant createdAt,
-        Instant completedAt
+        Instant completedAt,
+        Map<String, Object> result
 ) {
     public static ActionResponse fromEntity(Action action) {
         return new ActionResponse(
                 action.getId(),
                 action.getType(),
-                action.getStatus(),
                 action.getPayload(),
-                action.getResult(),
+                action.getStatus(),
+                action.getCreatedBy().getId(),
                 action.getCreatedAt(),
-                action.getCompletedAt()
+                action.getCompletedAt(),
+                action.getResult()
         );
     }
 }

@@ -4,8 +4,7 @@ import com.negotium.webmc.action.model.ActionStatus;
 
 import java.util.Map;
 
-public record ActionResultRequest(
-        Long id,
+public record CompleteActionRequest(
         ActionStatus status,
         Map<String, Object> result
 ) {
