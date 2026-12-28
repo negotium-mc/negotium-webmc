@@ -61,7 +61,7 @@ public class ActionQueueService {
     }
 
     @Transactional
-    public Action submitResult(Long actionId, ActionStatus status, String message) {
+    public Action submitResult(Long actionId, ActionStatus status, Map<String, Object> result) {
         if (status != ActionStatus.COMPLETED && status != ActionStatus.FAILED) {
             throw new IllegalArgumentException("Final status must be COMPLETED or FAILED");
         }
@@ -70,7 +70,7 @@ public class ActionQueueService {
                 .orElseThrow(() -> new NoSuchElementException("Action not found: " + actionId));
 
         action.setStatus(status);
-        action.setResult(message == null ? null : Map.of("message", message));
+        action.setResult(result);
         action.setCompletedAt(Instant.now());
 
         return actionRepository.save(action);

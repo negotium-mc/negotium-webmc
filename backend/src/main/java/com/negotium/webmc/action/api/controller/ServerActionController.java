@@ -1,9 +1,7 @@
 package com.negotium.webmc.action.api.controller;
 
-import com.negotium.webmc.action.api.dto.ActionResponse;
 import com.negotium.webmc.action.api.dto.ActionResultRequest;
-import com.negotium.webmc.action.api.dto.ActionResultResponse;
-import com.negotium.webmc.action.api.dto.PollActionsResponse;
+import com.negotium.webmc.action.api.dto.PollActionResponse;
 import com.negotium.webmc.action.model.Action;
 import com.negotium.webmc.action.service.ActionQueueService;
 import org.springframework.web.bind.annotation.*;
@@ -11,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/servers/tasks")
+@RequestMapping("/api/v1/server/actions")
 public class ServerActionController {
 
     private final ActionQueueService actionQueueService;
@@ -21,19 +19,17 @@ public class ServerActionController {
     }
 
     @GetMapping
-    public PollActionsResponse pollActions(@RequestParam(name = "limit", defaultValue = "10") int limit) {
-        List<ActionResponse> tasks = actionQueueService.pollPendingActions(limit).stream()
-                .map(ActionResponse::fromEntity)
+    public List<PollActionResponse> pollActions(@RequestParam(name = "limit", defaultValue = "10") int limit) {
+        return actionQueueService.pollPendingActions(limit).stream()
+                .map(PollActionResponse::fromEntity)
                 .toList();
-        return new PollActionsResponse(tasks);
     }
 
-    @PostMapping("/{id}/result")
-    public ActionResultResponse submitResult(
-            @PathVariable("id") Long id,
+    @PostMapping
+    public boolean submitResult(
             @RequestBody ActionResultRequest request
     ) {
-        Action updated = actionQueueService.submitResult(id, request.status(), request.message());
-        return ActionResultResponse.fromEntity(updated);
+        Action updated = actionQueueService.submitResult(request.id(), request.status(), request.result());
+        return updated != null;
     }
 }

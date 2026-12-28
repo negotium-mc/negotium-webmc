@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/client/tasks")
+@RequestMapping("/api/v1/client/actions")
 public class ClientActionController {
 
     private final ActionQueueService actionQueueService;
@@ -21,9 +21,9 @@ public class ClientActionController {
     }
 
     @PostMapping
-    public ResponseEntity<ActionResponse> createAction(@RequestBody CreateActionRequest request) {
+    public ResponseEntity<Long> createAction(@RequestBody CreateActionRequest request) {
         Action created = actionQueueService.createAction(request.type(), request.payload(), request.createdBy());
-        return ResponseEntity.status(HttpStatus.CREATED).body(ActionResponse.fromEntity(created));
+        return ResponseEntity.status(HttpStatus.CREATED).body(created.getId());
     }
 
     @GetMapping
