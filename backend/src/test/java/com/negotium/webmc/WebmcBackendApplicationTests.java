@@ -1,13 +1,13 @@
-package com.negotium.mcplatform;
+package com.negotium.webmc;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class McPlatformBackendApplicationTests {
+class WebmcBackendApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+    @Test
+    void contextLoads() {
+    }
 
 }

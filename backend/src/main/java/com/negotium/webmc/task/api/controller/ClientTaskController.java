@@ -1,20 +1,17 @@
 // Контроллер клиентских эндпоинтов задач: создаёт новые задачи с сайта и отдаёт
 // список задач для отображения статусов на фронтенде.
 
-package com.negotium.mcplatform.task.api;
+package com.negotium.webmc.task.api.controller;
 
-import com.negotium.mcplatform.task.api.dto.CreateTaskRequest;
-import com.negotium.mcplatform.task.api.dto.TaskResponse;
-import com.negotium.mcplatform.task.model.Task;
-import com.negotium.mcplatform.task.service.TaskQueueService;
-import java.util.List;
+import com.negotium.webmc.task.api.dto.CreateTaskRequest;
+import com.negotium.webmc.task.api.dto.TaskResponse;
+import com.negotium.webmc.task.model.Task;
+import com.negotium.webmc.task.service.TaskQueueService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/client/tasks")

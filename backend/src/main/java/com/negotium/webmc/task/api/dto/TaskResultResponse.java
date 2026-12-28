@@ -1,9 +1,10 @@
 // DTO ответа после сохранения результата выполнения задачи.
 
-package com.negotium.mcplatform.task.api.dto;
+package com.negotium.webmc.task.api.dto;
 
-import com.negotium.mcplatform.task.model.Task;
-import com.negotium.mcplatform.task.model.TaskStatus;
+import com.negotium.webmc.task.model.Task;
+import com.negotium.webmc.task.model.TaskStatus;
+
 import java.util.UUID;
 
 public record TaskResultResponse(

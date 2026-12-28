@@ -1,23 +1,18 @@
 // Контроллер серверных эндпоинтов задач: выдаёт ожидающие задачи воркеру/моду
 // и принимает результат выполнения по ID задачи.
 
-package com.negotium.mcplatform.task.api;
+package com.negotium.webmc.task.api.controller;
 
-import com.negotium.mcplatform.task.api.dto.PollTasksResponse;
-import com.negotium.mcplatform.task.api.dto.TaskResponse;
-import com.negotium.mcplatform.task.api.dto.TaskResultRequest;
-import com.negotium.mcplatform.task.api.dto.TaskResultResponse;
-import com.negotium.mcplatform.task.model.Task;
-import com.negotium.mcplatform.task.service.TaskQueueService;
+import com.negotium.webmc.task.api.dto.PollTasksResponse;
+import com.negotium.webmc.task.api.dto.TaskResponse;
+import com.negotium.webmc.task.api.dto.TaskResultRequest;
+import com.negotium.webmc.task.api.dto.TaskResultResponse;
+import com.negotium.webmc.task.model.Task;
+import com.negotium.webmc.task.service.TaskQueueService;
+import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 import java.util.UUID;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/v1/servers/tasks")

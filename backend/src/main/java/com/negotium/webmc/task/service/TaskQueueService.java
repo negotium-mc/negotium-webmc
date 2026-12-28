@@ -1,18 +1,19 @@
 // Сервис очереди задач: создаёт новые задачи со статусом PENDING, выдаёт порцию задач
 // серверу с переводом в IN_PROGRESS и сохраняет результат выполнения.
 
-package com.negotium.mcplatform.task.service;
+package com.negotium.webmc.task.service;
 
-import com.negotium.mcplatform.task.model.Task;
-import com.negotium.mcplatform.task.model.TaskStatus;
-import com.negotium.mcplatform.task.repository.TaskRepository;
+import com.negotium.webmc.task.model.Task;
+import com.negotium.webmc.task.model.TaskStatus;
+import com.negotium.webmc.task.repository.TaskRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.NoSuchElementException;
 import java.util.UUID;
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class TaskQueueService {

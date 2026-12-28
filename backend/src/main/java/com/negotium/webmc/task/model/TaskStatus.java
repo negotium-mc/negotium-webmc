@@ -1,6 +1,6 @@
 // Перечисление возможных статусов задачи в очереди между сайтом, бэкендом и модом.
 
-package com.negotium.mcplatform.task.model;
+package com.negotium.webmc.task.model;
 
 public enum TaskStatus {
     PENDING,
