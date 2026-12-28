@@ -1,9 +1,12 @@
 package com.negotium.webmc.ticket.api.controller;
 
+import com.negotium.webmc.security.JwtClaims;
 import com.negotium.webmc.ticket.api.dto.*;
 import com.negotium.webmc.ticket.service.TicketService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,17 +22,25 @@ public class TicketController {
     }
 
     @PostMapping
-    public ResponseEntity<TicketResponse> createTicket(@RequestBody CreateTicketRequest request) {
-        var ticket = ticketService.createTicket(request.authorId(), request.subject(), request.body());
+    public ResponseEntity<TicketResponse> createTicket(
+            @RequestBody CreateTicketRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        var ticket = ticketService.createTicket(
+                JwtClaims.userId(jwt),
+                request.subject(),
+                request.body()
+        );
         return ResponseEntity.status(HttpStatus.CREATED).body(TicketResponse.fromEntity(ticket));
     }
 
     @PostMapping("/{ticketId}/replies")
     public ResponseEntity<TicketReplyResponse> addReply(
             @PathVariable("ticketId") Long ticketId,
-            @RequestBody CreateTicketReplyRequest request
+            @RequestBody CreateTicketReplyRequest request,
+            @AuthenticationPrincipal Jwt jwt
     ) {
-        var reply = ticketService.addReply(ticketId, request.authorId(), request.body());
+        var reply = ticketService.addReply(ticketId, JwtClaims.userId(jwt), request.body());
         return ResponseEntity.status(HttpStatus.CREATED).body(TicketReplyResponse.fromEntity(reply));
     }
 

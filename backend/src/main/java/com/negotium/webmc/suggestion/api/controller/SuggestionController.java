@@ -1,9 +1,15 @@
 package com.negotium.webmc.suggestion.api.controller;
 
-import com.negotium.webmc.suggestion.api.dto.*;
+import com.negotium.webmc.security.JwtClaims;
+import com.negotium.webmc.suggestion.api.dto.CreateSuggestionRequest;
+import com.negotium.webmc.suggestion.api.dto.SuggestionRatingResponse;
+import com.negotium.webmc.suggestion.api.dto.SuggestionResponse;
+import com.negotium.webmc.suggestion.api.dto.VoteResponse;
 import com.negotium.webmc.suggestion.service.SuggestionService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,10 +26,11 @@ public class SuggestionController {
 
     @PostMapping
     public ResponseEntity<SuggestionResponse> createSuggestion(
-            @RequestBody CreateSuggestionRequest request
+            @RequestBody CreateSuggestionRequest request,
+            @AuthenticationPrincipal Jwt jwt
     ) {
         var suggestion = suggestionService.createSuggestion(
-                request.authorId(),
+                JwtClaims.userId(jwt),
                 request.title(),
                 request.description()
         );
@@ -33,9 +40,9 @@ public class SuggestionController {
     @PostMapping("/{suggestionId}/votes")
     public ResponseEntity<VoteResponse> vote(
             @PathVariable("suggestionId") Long suggestionId,
-            @RequestBody VoteRequest request
+            @AuthenticationPrincipal Jwt jwt
     ) {
-        var vote = suggestionService.vote(suggestionId, request.userId());
+        var vote = suggestionService.vote(suggestionId, JwtClaims.userId(jwt));
         return ResponseEntity.status(HttpStatus.CREATED).body(VoteResponse.fromEntity(vote));
     }
 

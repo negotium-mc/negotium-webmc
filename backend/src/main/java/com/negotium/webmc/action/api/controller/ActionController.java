@@ -2,8 +2,11 @@ package com.negotium.webmc.action.api.controller;
 
 import com.negotium.webmc.action.api.dto.*;
 import com.negotium.webmc.action.service.ActionQueueService;
+import com.negotium.webmc.security.JwtClaims;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,8 +22,15 @@ public class ActionController {
     }
 
     @PostMapping
-    public ResponseEntity<ActionResponse> createAction(@RequestBody CreateActionRequest request) {
-        var action = actionQueueService.createAction(request.type(), request.payload(), request.createdBy());
+    public ResponseEntity<ActionResponse> createAction(
+            @RequestBody CreateActionRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        var action = actionQueueService.createAction(
+                request.type(),
+                request.payload(),
+                JwtClaims.userId(jwt)
+        );
         return ResponseEntity.status(HttpStatus.CREATED).body(ActionResponse.fromEntity(action));
     }
 

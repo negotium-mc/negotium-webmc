@@ -4,9 +4,11 @@ import com.negotium.webmc.user.model.Role;
 import com.negotium.webmc.user.model.User;
 import com.negotium.webmc.user.repository.RoleRepository;
 import com.negotium.webmc.user.repository.UserRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Instant;
 import java.util.NoSuchElementException;
 
 @Service
@@ -14,22 +16,28 @@ public class UserService {
 
     private final UserRepository userRepository;
     private final RoleRepository roleRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UserService(UserRepository userRepository, RoleRepository roleRepository) {
+    public UserService(
+            UserRepository userRepository,
+            RoleRepository roleRepository,
+            PasswordEncoder passwordEncoder
+    ) {
         this.userRepository = userRepository;
         this.roleRepository = roleRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     @Transactional
-    public User registerUser(String username, String email, String passwordHash, String nickname) {
+    public User registerUser(String username, String email, String password, String nickname) {
         if (username == null || username.isBlank()) {
             throw new IllegalArgumentException("Field username must not be empty");
         }
         if (email == null || email.isBlank()) {
             throw new IllegalArgumentException("Field email must not be empty");
         }
-        if (passwordHash == null || passwordHash.isBlank()) {
-            throw new IllegalArgumentException("Field passwordHash must not be empty");
+        if (password == null || password.isBlank()) {
+            throw new IllegalArgumentException("Field password must not be empty");
         }
         if (nickname == null || nickname.isBlank()) {
             throw new IllegalArgumentException("Field nickname must not be empty");
@@ -41,9 +49,10 @@ public class UserService {
         User user = new User();
         user.setUsername(username.trim());
         user.setEmail(email.trim());
-        user.setPasswordHash(passwordHash);
+        user.setPasswordHash(passwordEncoder.encode(password));
         user.setNickname(nickname.trim());
         user.setRole(playerRole);
+        user.setCreatedAt(Instant.now());
         return userRepository.save(user);
     }
 

@@ -4,7 +4,6 @@ import java.util.Map;
 
 public record CreateActionRequest(
         String type,
-        Map<String, Object> payload,
-        Long createdBy
+        Map<String, Object> payload
 ) {
 }

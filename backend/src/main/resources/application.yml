@@ -16,3 +16,11 @@ spring:
     properties:
       hibernate:
         format_sql: true
+
+app:
+  security:
+    jwt:
+      secret: ${JWT_SECRET:webmc-dev-jwt-secret-change-me-0123456789abcdef}
+      ttl-seconds: ${JWT_TTL_SECONDS:86400}
+  minecraft:
+    server-token: ${MC_SERVER_TOKEN:webmc-dev-server-token-change-me}

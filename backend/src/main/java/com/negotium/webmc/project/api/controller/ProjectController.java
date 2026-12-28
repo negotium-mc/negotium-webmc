@@ -2,8 +2,11 @@ package com.negotium.webmc.project.api.controller;
 
 import com.negotium.webmc.project.api.dto.*;
 import com.negotium.webmc.project.service.ProjectService;
+import com.negotium.webmc.security.JwtClaims;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -17,8 +20,15 @@ public class ProjectController {
     }
 
     @PostMapping
-    public ResponseEntity<ProjectResponse> createProject(@RequestBody CreateProjectRequest request) {
-        var project = projectService.createProject(request.title(), request.description(), request.creatorId());
+    public ResponseEntity<ProjectResponse> createProject(
+            @RequestBody CreateProjectRequest request,
+            @AuthenticationPrincipal Jwt jwt
+    ) {
+        var project = projectService.createProject(
+                request.title(),
+                request.description(),
+                JwtClaims.userId(jwt)
+        );
         return ResponseEntity.status(HttpStatus.CREATED).body(ProjectResponse.fromEntity(project));
     }
 
